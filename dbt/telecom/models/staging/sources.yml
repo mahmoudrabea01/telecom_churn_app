@@ -1,0 +1,11 @@
+
+version: 2
+
+sources:
+  - name: telecom_raw
+    schema: raw
+
+    tables:
+      - name: customers
+      - name: daily_activity
+      - name: live_events

@@ -1,0 +1,142 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer profile data from the raw layer."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: churned
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: autopay
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: stg_daily_activity
+    description: "Cleaned historical customer activity."
+    columns:
+      - name: event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: support_call
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: late_payment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: stg_live_events
+    description: "Cleaned real-time customer events."
+    columns:
+      - name: event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+  - name: int_customer_activity
+    description: "Aggregated historical activity for each customer."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: activity_days
+        data_tests:
+          - not_null
+
+  - name: int_customer_churn_features
+    description: "Customer profile joined with historical activity features."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: churned
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: activity_days
+        data_tests:
+          - not_null
+
+  - name: gold_churn_kpis
+    description: "Overall customer churn KPIs."
+    columns:
+      - name: total_customers
+        data_tests:
+          - not_null
+      - name: churned_customers
+        data_tests:
+          - not_null
+      - name: active_customers
+        data_tests:
+          - not_null
+      - name: churn_rate_percentage
+        data_tests:
+          - not_null
+
+  - name: gold_churn_segments
+    description: "Churn KPIs segmented by contract, plan, and support calls."
+    columns:
+      - name: contract_type
+        data_tests:
+          - not_null
+      - name: plan_type
+        data_tests:
+          - not_null
+      - name: support_call
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: total_customers
+        data_tests:
+          - not_null
+
+  - name: ml_customer_churn_dataset
+    description: "Final customer-level dataset used for churn model training."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+      - name: churned
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+      - name: activity_days
+        data_tests:
+          - not_null

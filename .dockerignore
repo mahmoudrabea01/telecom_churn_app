@@ -1,0 +1,89 @@
+
+# ==============================
+# Git
+# ==============================
+.git/
+.gitignore
+.gitattributes
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+
+# ==============================
+# Python
+# ==============================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml/
+
+# ==============================
+# Code Quality
+# ==============================
+.ruff_cache/
+.mypy_cache/
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Local Data
+# ==============================
+data/
+logs/
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# ==============================
+# dbt Generated Files
+# ==============================
+dbt/**/target/
+dbt/**/logs/
+dbt/**/dbt_packages/
+dbt/**/profiles.yml
+
+# ==============================
+# Airflow Local Files
+# ==============================
+airflow/logs/
+airflow/airflow.db/
+airflow/webserver_config.py
+
+# ==============================
+# Docker Persistent Data
+# ==============================
+postgres_data/
+kafka_data/
+volumes/
+
+# ==============================
+# Operating System & IDE
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

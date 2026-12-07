@@ -1,0 +1,110 @@
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==============================
+# Python
+# ==============================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.python-version.local
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml/
+
+# ==============================
+# Code Quality
+# ==============================
+.ruff_cache/
+.mypy_cache/
+
+# ==============================
+# Build & Distribution
+# ==============================
+build/
+dist/
+
+# ==============================
+# Data Pipeline
+# ==============================
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# ==============================
+# ML Artifacts
+# ==============================
+artifacts/*
+!artifacts/.gitkeep
+
+# ==============================
+# Logs & Checkpoints
+# ==============================
+*.log
+logs/
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log/
+
+# ==============================
+# dbt
+# ==============================
+dbt/**/target/
+dbt/**/logs/
+dbt/**/dbt_packages/
+dbt/**/profiles.yml
+
+# ==============================
+# Airflow
+# ==============================
+airflow/logs/
+airflow/airflow.db/
+airflow/webserver_config.py
+
+# ==============================
+# Docker Persistent Data
+# ==============================
+postgres_data/
+kafka_data/
+volumes/
+
+# ==============================
+# Operating System
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+
+# dbt local user metadata
+dbt/**/.user.yml
